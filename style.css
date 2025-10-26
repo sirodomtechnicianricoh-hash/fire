@@ -1,0 +1,330 @@
+/* style.css */
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-color: #f4f4f4;
+    padding-top: 60px;
+}
+
+/* สไตล์สำหรับแถบนำทาง */
+#navbar {
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #333; 
+    padding: 10px 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    text-align: left;
+}
+.nav-btn {
+    background-color: transparent;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    margin-left: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.nav-btn:hover {
+    background-color: #555;
+}
+
+/* สไตล์สำหรับซ่อนหน้า */
+.hidden {
+    display: none !important;
+}
+
+/* สไตล์สำหรับหน้าจอทั้งหมด */
+.page {
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* สไตล์สำหรับหน้าแรกและหน้าเกี่ยวกับ */
+#page-home, #page-about {
+    padding-top: 30px;
+    padding-bottom: 50px;
+    min-height: calc(100vh - 60px); 
+}
+
+/* สไตล์สำหรับตารางสรุปประเภทงาน (ตารางแรก) */
+#summary-section {
+    width: 95%;
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 20px;
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: left;
+}
+#summaryTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+#summaryTable th, #summaryTable td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    font-size: 14px;
+}
+#summaryTable th {
+    background-color: #f9f9f9;
+    text-align: center;
+}
+#summaryTable td:nth-child(2) {
+    text-align: center;
+    font-weight: bold;
+    width: 30%;
+}
+/* สไตล์สำหรับแถวรวม */
+#summaryTable tr[data-type="Total"] td {
+    font-weight: bold;
+    background-color: #e6f7ff;
+}
+
+/* สไตล์สำหรับตารางสรุปรายชื่อคนทำ (ตารางที่สอง) */
+#worker-summary-section {
+    width: 95%;
+    max-width: 900px; /* เพิ่มความกว้าง */
+    margin: 30px auto;
+    padding: 20px;
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow-x: auto; /* ให้เลื่อนได้หากหน้าจอเล็ก */
+    text-align: left;
+}
+#workerSummaryTable {
+    width: 100%;
+    min-width: 700px; /* กำหนดความกว้างขั้นต่ำ */
+    border-collapse: collapse;
+    margin-top: 15px;
+    font-size: 14px;
+}
+#workerSummaryTable th, #workerSummaryTable td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+#workerSummaryTable th {
+    background-color: #f2f2f2;
+    color: #333;
+    text-align: center;
+}
+#workerSummaryTable td {
+    text-align: center;
+}
+#workerSummaryTable th:first-child,
+#workerSummaryTable td:first-child {
+    text-align: left;
+    width: 12%; 
+    min-width: 80px;
+}
+#workerSummaryTable th:last-child,
+#workerSummaryTable td:last-child {
+    font-weight: bold;
+    background-color: #f0f8ff; 
+    width: 10%;
+}
+
+/* 💥 NEW: สไตล์สำหรับตาราง 5 อันดับงานที่ซ้ำเยอะที่สุด (ตารางที่ 3) 💥 */
+#frequent-logs-section {
+    width: 95%;
+    max-width: 1000px; /* กว้างที่สุด */
+    margin: 30px auto;
+    padding: 20px;
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow-x: auto;
+    text-align: left;
+}
+#mostFrequentTable {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    margin-top: 15px;
+    font-size: 12px; /* ใช้ฟอนต์เล็กกว่าหน่อยเพื่อให้ข้อความยาวๆ ไม่กินพื้นที่มาก */
+}
+#mostFrequentTable th, #mostFrequentTable td {
+    border: 1px solid #ddd;
+    padding: 5px;
+    text-align: left;
+    word-wrap: break-word;
+}
+#mostFrequentTable th {
+    background-color: #ffe6e6; /* สีชมพูอ่อน/แดงอ่อน */
+    color: #333;
+    text-align: center;
+}
+#mostFrequentTable tr:nth-child(odd) {
+    background-color: #f9f9f9;
+}
+/* 💥 END NEW 💥 */
+
+
+#content {
+    width: 95%; 
+    max-width: 1000px;
+    margin: 20px auto; 
+    padding: 20px;
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    font-size: 16px;
+    color: #333;
+}
+
+/* === สไตล์แบ่ง 2 คอลัมน์ (เดิม) === */
+.form-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap; 
+    margin-bottom: 20px;
+}
+
+.column {
+    width: 48%; 
+    min-width: 300px;
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+/* ============================= */
+
+/* สไตล์สำหรับช่องกรอกข้อมูลและ Label */
+#content label {
+    display: inline-block; 
+    width: 100px; 
+    text-align: right;
+    margin-right: 10px;
+    font-weight: bold;
+    flex-shrink: 0; 
+}
+
+#content input[type="text"], 
+#content input[type="time"], 
+#content textarea,
+#content select,
+#content input[type="date"] { 
+    padding: 8px;
+    width: 100%; 
+    max-width: none; 
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; 
+}
+
+.full-width-input {
+    margin-bottom: 10px;
+    text-align: left;
+}
+.full-width-input label {
+    width: 120px;
+    text-align: right;
+}
+.full-width-input textarea {
+    width: calc(100% - 130px);
+    max-width: 800px;
+    margin-left: 10px;
+    height: 80px; 
+    vertical-align: top;
+}
+
+/* สไตล์สำหรับปุ่มบันทึกข้อมูลและบันทึกการแก้ไข */
+#submitButton, #editButton {
+    padding: 10px 15px;
+    background-color: #007bff; 
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    margin-right: 10px; 
+}
+#editButton {
+    background-color: #ffc107; 
+    color: #333;
+}
+
+/* สไตล์สำหรับเส้นแบ่ง */
+hr {
+    margin: 20px auto;
+    border: 0;
+    border-top: 1px solid #eee;
+    width: 95%;
+}
+
+/* สไตล์สำหรับตาราง Log */
+#dataTable {
+    width: 100%;
+    border-collapse: collapse; 
+    margin-top: 15px;
+    font-size: 10px; 
+    table-layout: fixed; 
+}
+
+#dataTable th, #dataTable td {
+    border: 1px solid #ddd;
+    padding: 5px 2px; 
+    text-align: left;
+    word-wrap: break-word; 
+}
+
+#dataTable th {
+    background-color: #f2f2f2;
+    color: #333;
+    text-align: center;
+}
+
+/* สไตล์สำหรับปุ่มแก้ไขในตาราง */
+.edit-btn {
+    padding: 4px 8px;
+    background-color: #17a2b8; 
+    color: white;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 9px;
+}
+.edit-btn:hover {
+    background-color: #138496;
+}
+
+/* สไตล์สำหรับปุ่มลบในตาราง */
+.delete-btn {
+    padding: 4px 8px;
+    background-color: #dc3545; /* สีแดง */
+    color: white;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 9px;
+}
+.delete-btn:hover {
+    background-color: #c82333;
+}
+
+/* กำหนดความกว้างแต่ละคอลัมน์ (11 คอลัมน์) */
+#dataTable th:nth-child(1) { width: 3%; }   
+#dataTable th:nth-child(2) { width: 9%; }   
+#dataTable th:nth-child(3) { width: 6%; }   
+#dataTable th:nth-child(4) { width: 6%; }   
+#dataTable th:nth-child(5) { width: 9%; }   
+#dataTable th:nth-child(6) { width: 19%; }  
+#dataTable th:nth-child(7) { width: 19%; }  
+#dataTable th:nth-child(8) { width: 10%; }  
+#dataTable th:nth-child(9) { width: 10%; }  
+#dataTable th:nth-child(10) { width: 4.5%; } 
+#dataTable th:nth-child(11) { width: 4.5%; }

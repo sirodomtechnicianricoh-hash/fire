@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>ระบบบันทึกงานซ่อม/ปัญหา (Log)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <nav id="navbar">
+        <button class="nav-btn" data-page="home">หน้าแรก</button>
+        <button class="nav-btn" data-page="log">หน้าลงงาน</button>
+        <button class="nav-btn" data-page="about">หน้าเกี่ยวกับ</button>
+    </nav>
+
+    <div id="page-home" class="page">
+        <div id="summary-section">
+            <h3>สรุปผลการปฏิบัติงานตามประเภทงาน</h3>
+            <table id="summaryTable">
+                <thead>
+                    <tr>
+                        <th>ประเภทงาน</th>
+                        <th>จำนวนงาน (ครั้ง)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr data-type="Total">
+                        <td>**งานทั้งหมด**</td>
+                        <td id="summaryTotal">0</td>
+                    </tr>
+                    <tr data-type="EM">
+                        <td>EM (Emergency Maintenance)</td>
+                        <td id="summaryEM">0</td>
+                    </tr>
+                    <tr data-type="EVENT">
+                        <td>EVENT</td>
+                        <td id="summaryEVENT">0</td>
+                    </tr>
+                    <tr data-type="MEETING_ROOM">
+                        <td>MEETING ROOM</td>
+                        <td id="summaryMEETING_ROOM">0</td>
+                    </tr>
+                    <tr data-type="INSTALL">
+                        <td>INSTALL</td>
+                        <td id="summaryINSTALL">0</td>
+                    </tr>
+                    <tr data-type="PM">
+                        <td>PM (Preventive Maintenance)</td>
+                        <td id="summaryPM">0</td>
+                    </tr>
+                    <tr data-type="ETC">
+                        <td>ETC (อื่น ๆ)</td>
+                        <td id="summaryETC">0</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <br>
+        
+        <div id="worker-summary-section">
+            <h3>สรุปผลงานตามรายชื่อคนทำและประเภทงาน</h3>
+            <table id="workerSummaryTable">
+                <thead>
+                    <tr>
+                        <th>ชื่อคนทำ</th>
+                        <th>EM</th>
+                        <th>EVENT</th>
+                        <th>MEETING ROOM</th>
+                        <th>INSTALL</th>
+                        <th>PM</th>
+                        <th>ETC</th>
+                        <th>**รวมงานที่ทำ**</th>
+                    </tr>
+                </thead>
+                <tbody id="workerSummaryTableBody">
+                    </tbody>
+            </table>
+        </div>
+        
+        <br>
+
+        <div id="frequent-logs-section">
+            <h3>5 อันดับปัญหา/งานที่เกิดซ้ำบ่อยที่สุดในเดือนนี้</h3>
+            <table id="mostFrequentTable">
+                <thead>
+                    <tr>
+                        <th style="width: 5%;">#</th>
+                        <th style="width: 30%;">ปัญหาที่พบ (กลุ่ม)</th>
+                        <th style="width: 15%;">สถานที่</th>
+                        <th style="width: 15%;">ประเภทงาน</th>
+                        <th style="width: 25%;">การแก้ไข</th>
+                        <th style="width: 10%;">จำนวน (ครั้ง)</th>
+                    </tr>
+                </thead>
+                <tbody id="mostFrequentTableBody">
+                    <tr><td colspan="6">ยังไม่พบงานที่ซ้ำกันบ่อยพอที่จะจัดอันดับ</td></tr>
+                </tbody>
+            </table>
+        </div>
+        
+    </div>
+
+    <div id="page-log" class="page hidden"> 
+        <div id="content">
+            
+            <h3>บันทึกรายละเอียดงาน</h3>
+            
+            <div class="form-container">
+                
+                <div class="column">
+                    <div class="input-group">
+                        <label for="inputDate">วันที่:</label>
+                        <input type="date" id="inputDate">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="inputTimeStart">เวลาเริ่ม:</label>
+                        <input type="time" id="inputTimeStart">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="inputTimeEnd">เวลาจบ:</label>
+                        <input type="time" id="inputTimeEnd">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="inputPlace">สถานที่:</label>
+                        <input type="text" id="inputPlace" placeholder="เช่น อาคาร A">
+                    </div>
+                </div>
+
+                <div class="column">
+                    <div class="input-group">
+                        <label for="inputType">ประเภทงาน:</label>
+                        <select id="inputType"> 
+                            <option value="" disabled selected>-- เลือกประเภทงาน --</option>
+                            <option value="EM">EM</option>
+                            <option value="EVENT">EVENT</option>
+                            <option value="MEETING ROOM">MEETING ROOM</option>
+                            <option value="INSTALL">INSTALL</option>
+                            <option value="PM">PM</option>
+                            <option value="ETC">ETC</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="inputWorker">ชื่อคนทำ:</label>
+                        <select id="inputWorker" multiple size="5"> 
+                            <option value="เฟิส">เฟิส</option>
+                            <option value="ชิน">ชิน</option>
+                            <option value="กาญ">กาญ</option>
+                            <option value="ปั๊ก">ปั๊ก</option>
+                            <option value="เคิ้ล">เคิ้ล</option>
+                        </select>
+                    </div>
+                </div>
+
+            </div> <div class="full-width-input">
+                <label for="inputProblem">ปัญหาที่เจอ:</label>
+                <textarea id="inputProblem" placeholder="อธิบายปัญหาที่พบ"></textarea>
+            </div>
+            
+            <div class="full-width-input">
+                <label for="inputSolution">การแก้ไข:</label>
+                <textarea id="inputSolution" placeholder="อธิบายขั้นตอนการแก้ไข"></textarea>
+            </div>
+            
+            <button id="submitButton">บันทึกข้อมูลเข้าตาราง</button>
+            <button id="editButton" style="display:none;">บันทึกการแก้ไข</button>
+            
+            <p id="outputMessage"></p>
+            
+            <hr>
+            
+            <h3>ข้อมูล Log ที่บันทึกแล้ว</h3>
+            <table id="dataTable">
+                <thead>
+                    <tr>
+                        <th>ลำดับ</th>
+                        <th>วันที่</th>
+                        <th>เวลาเริ่ม</th>
+                        <th>เวลาจบ</th>
+                        <th>สถานที่</th>
+                        <th>ปัญหาที่เจอ</th>
+                        <th>การแก้ไข</th>
+                        <th>ประเภทงาน</th> 
+                        <th>ชื่อคนทำ</th> 
+                        <th>แก้ไข</th>
+                        <th>**ลบ**</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div id="page-about" class="page hidden">
+        <h2>หน้าเกี่ยวกับ</h2>
+        <p>หน้านี้ใช้สำหรับข้อมูลติดต่อ หรือข้อมูลรายละเอียดของระบบ</p>
+        <p>ระบบนี้สร้างขึ้นเพื่อฝึกการใช้งาน HTML, CSS และ JavaScript</p>
+    </div>
+    
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script> 
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore.js"></script> 
+
+    <script>
+        const firebaseConfig = {
+            // 💥 โค้ด Firebase Config จริงของคุณ 💥
+            apiKey: "AIzaSyA_s_AtQlST_sFNVwwtIr87ymfyjRmLwxM",
+            authDomain: "realtimelogsystem.firebaseapp.com",
+            projectId: "realtimelogsystem",
+            storageBucket: "realtimelogsystem.firebasestorage.app",
+            messagingSenderId: "426763110311",
+            appId: "1:426763110311:web:1f5a879f937ea83c1cd882",
+            measurementId: "G-CBKQ3JCQ0W"
+        };
+
+        // เริ่มต้น Firebase App
+        const app = firebase.initializeApp(firebaseConfig);
+        // สร้างตัวแปรสำหรับเข้าถึง Firestore Database
+        const db = firebase.firestore(); 
+    </script>
+    
+    <script src="script.js"></script>
+</body>
+</html>
